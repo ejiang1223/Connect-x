@@ -1,9 +1,11 @@
 import java.util.Scanner;
 import java.util.Arrays;
+import java.util.ArrayList;
 
 public class ConnectX {
     private String[][] board;
     private String[] players;
+    private ArrayList<String> moveHistory;
     private int winLength;
     private int rows;
     private int cols;
@@ -139,6 +141,8 @@ public class ConnectX {
                 board[i][j] = ".";
             }
         }
+        // Reset the move history
+        moveHistory = new ArrayList<String>();
         while (true) {
             for (int i = 0; i < players.length; i++) {
                 printBoard();
@@ -159,6 +163,24 @@ public class ConnectX {
                     } else if (input.equalsIgnoreCase("exit")) {
                         System.out.println("Exiting game...");
                         System.exit(0);
+                    } else if (input.equalsIgnoreCase("history")) {
+                        showMoveHistory();
+                        continue;
+                    } else if (input.equalsIgnoreCase("undo")) {
+                        if (!undo()) {
+                            System.out.println("No moves to undo.");
+                            continue;
+                        } else {
+                            System.out.println("Last move undone.");
+                            // Next move goes to the previous player
+                            i--;
+                            if (i < 0) {
+                                i = players.length - 1;
+                            }
+                            printBoard();
+                            System.out.println(players[i] + "'s turn.");
+                            continue; // Skip to the next iteration of the outer loop to allow the previous player to make a move
+                        }
                     }
                     try {
                         int col = Integer.parseInt(input);
@@ -168,6 +190,8 @@ public class ConnectX {
                             for (int row = rows - 1; row >= 0; row--) {
                                 if (board[row][col].equals(".")) {
                                     board[row][col] = players[i];
+                                    // Record the move in history
+                                    moveHistory.add(players[i] + "," + col);
                                     int result = checkEnd(i);
                                     if (result == -2) {
                                         break; // When valid move is made, break out of locator for loop.
@@ -209,6 +233,31 @@ public class ConnectX {
         }
         for (int row = 0; row < rows; row++) {
             if (board[row][col].equals(".")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Method to show the move history
+    private void showMoveHistory() {
+        System.out.println("Move History:");
+        for (String move : moveHistory) {
+            System.out.println(move);
+        }
+    }
+
+    // Undoes last move
+    //Returns true if token taken off the board, false otherwise
+    private boolean undo() {
+        if (moveHistory.isEmpty()) {
+            return false;
+        }
+        // Get the column of the last move
+        int lastToken = Integer.parseInt(moveHistory.remove(moveHistory.size() - 1).split(",")[1]);
+        for (int row = 0; row < rows; row++) {
+            if (!board[row][lastToken].equals(".")) {
+                board[row][lastToken] = ".";
                 return true;
             }
         }
@@ -337,8 +386,8 @@ public class ConnectX {
         }
     }
 
-    // Test space
+    // Runs Game
     public static void main(String[] args) {
-        ConnectX game = new ConnectX();
+        new ConnectX();
     }
 }
