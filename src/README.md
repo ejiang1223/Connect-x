@@ -14,6 +14,8 @@ When the program starts or players want to restart the game, it asks the user to
 ### Game Loop
 For each player, the program will ask for an input, which would be either "exit", "restart", or a column. If something else is provided or the column chosen is invalid or full, it will ask again. When a valid command is given, the program will carry it out(i.e exiting or restarting the program or dropping a token in the column). Upon dropping a token, it will display the current board after adding the new token. The program will then check if a win or draw occurred. If not, the next player gets their turn.
 
+Extra commands: "restart", "reset", "exit", "history", "undo"
+
 ### Winning and Drawing
 After each drop, the program will then check for either a win or a draw. If neither are found, the game will continue, moving on to the next player. If a game is won (horizontal, vertical, or diagonal) or comes to a draw (board is filled), the program will stop the game and display the outcome. Finally the program asks if the players want to restart the game. If yes, it will return to the setup phase.
 
