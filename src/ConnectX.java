@@ -150,22 +150,24 @@ public class ConnectX {
                 while (true) {
                     System.out.print("Enter column number for your move: ");
                     String input = scanner.nextLine().trim();
-                    //returns to setup if the user enters "restart"
+                    //restarts current game if the user enters "restart"
                     if (input.equalsIgnoreCase("restart")) {
                         System.out.println("Restarting game...");
-                        gameSetup();
                         return -2;
-                    // exits the game if the user enters "exit"
+                    // Returns to setup if the user enters "reset"
                     } else if (input.equalsIgnoreCase("reset")) {
                         System.out.println("Resetting game...");
                         gameSetup();
                         return -2;
+                    // exits the game if the user enters "exit"
                     } else if (input.equalsIgnoreCase("exit")) {
                         System.out.println("Exiting game...");
                         System.exit(0);
+                    // shows move history if the user enters "history"
                     } else if (input.equalsIgnoreCase("history")) {
                         showMoveHistory();
                         continue;
+                    // undos the last move if the user enters "undo"
                     } else if (input.equalsIgnoreCase("undo")) {
                         if (!undo()) {
                             System.out.println("No moves to undo.");
